@@ -46,16 +46,19 @@
 <body class="bg-bg text-body font-sans antialiased">
 
   <!-- NAV -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-bg/90 backdrop-blur border-b border-accent/15">
+  <header class="fixed top-0 inset-x-0 z-50 bg-bg/95 backdrop-blur border-b border-accent/15 shadow-sm">
     <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#hero" class="font-display text-2xl tracking-wide text-accent">Bar Frezja</a>
+      <a href="#hero" class="flex items-center gap-3 font-display text-2xl tracking-wide text-accent">
+        <img src="img/logo.png" alt="Logo Bar Frezja" class="w-14 h-14 object-contain" />
+        Bar Frezja
+      </a>
 
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <li><a href="#menu" class="hover:text-accent transition-colors">Menu</a></li>
-        <li><a href="#imprezy" class="hover:text-accent transition-colors">Imprezy okolicznościowe</a></li>
-        <li><a href="#catering" class="hover:text-accent transition-colors">Catering</a></li>
-        <li><a href="#onas" class="hover:text-accent transition-colors">O nas</a></li>
-        <li><a href="#kontakt" class="hover:text-accent transition-colors">Kontakt</a></li>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-semibold">
+        <li><a href="#menu" class="text-body hover:text-accent transition-colors">Menu</a></li>
+        <li><a href="#imprezy" class="text-body hover:text-accent transition-colors">Imprezy okolicznościowe</a></li>
+        <li><a href="#catering" class="text-body hover:text-accent transition-colors">Catering</a></li>
+        <li><a href="#onas" class="text-body hover:text-accent transition-colors">O nas</a></li>
+        <li><a href="#kontakt" class="text-body hover:text-accent transition-colors">Kontakt</a></li>
       </ul>
 
       <button id="burger" class="md:hidden text-accent" aria-label="Otwórz menu">
@@ -64,12 +67,12 @@
     </nav>
 
     <!-- Mobile menu -->
-    <ul id="mobileMenu" class="hidden md:hidden flex-col px-6 pb-6 gap-4 text-sm font-medium border-t border-accent/10">
-      <li><a href="#menu" class="block py-2 hover:text-accent">Menu</a></li>
-      <li><a href="#imprezy" class="block py-2 hover:text-accent">Imprezy okolicznościowe</a></li>
-      <li><a href="#catering" class="block py-2 hover:text-accent">Catering</a></li>
-      <li><a href="#onas" class="block py-2 hover:text-accent">O nas</a></li>
-      <li><a href="#kontakt" class="block py-2 hover:text-accent">Kontakt</a></li>
+    <ul id="mobileMenu" class="hidden md:hidden flex-col px-6 pb-6 gap-4 text-sm font-semibold border-t border-accent/10 bg-bg">
+      <li><a href="#menu" class="block py-2 text-body hover:text-accent">Menu</a></li>
+      <li><a href="#imprezy" class="block py-2 text-body hover:text-accent">Imprezy okolicznościowe</a></li>
+      <li><a href="#catering" class="block py-2 text-body hover:text-accent">Catering</a></li>
+      <li><a href="#onas" class="block py-2 text-body hover:text-accent">O nas</a></li>
+      <li><a href="#kontakt" class="block py-2 text-body hover:text-accent">Kontakt</a></li>
     </ul>
   </header>
 
@@ -81,15 +84,13 @@
     <div class="relative z-10 px-6 max-w-3xl">
       <p class="text-title/90 uppercase tracking-[0.35em] text-xs md:text-sm mb-6">Leszno</p>
 
-      <!-- LOGO: podmień plik "img/logo.png" na nazwę swojego pliku z logo -->
-      <img src="img/logo.png" alt="Logo Bar Frezja" class="mx-auto mb-6 w-24 h-24 md:w-32 md:h-32 object-contain" />
 
       <h1 class="hero-title font-display text-6xl md:text-8xl leading-tight text-gold text-balance mb-6">Bar Frezja</h1>
       <p class="font-display italic text-lg md:text-2xl text-bg/95 text-balance mb-10">„Człowiek nie żyje, aby jeść, ale je, aby żyć”</p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#menu" class="inline-block bg-accent text-bg px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-accent/85 transition-colors">Zobacz menu</a>
-        <a href="#kontakt" class="inline-block border-2 border-gold text-gold px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-gold hover:text-body transition-colors">Skontaktuj się</a>
+        <a href="#kontakt" class="inline-block bg-accent text-bg px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-accent/85 transition-colors">Skontaktuj się</a>
       </div>
     </div>
   </section>
