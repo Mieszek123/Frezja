@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bar Frezja Leszno – Tradycyjna polska kuchnia</title>
+  <title>Bar Frezja Leszno — Tradycyjna polska kuchnia</title>
   <meta name="description" content="Bar Frezja w Lesznie – tradycyjne polskie jedzenie, imprezy okolicznościowe i catering. Człowiek nie żyje, aby jeść, ale je, aby żyć." />
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Czcionki: Playfair Display (tytuły) + Manrope (akapity) -->
+  <!-- Czcionki: Fraunces (tytuły) + Manrope (akapity) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            accent: '#7E5A9A',
-            body: '#191919',
-            title: '#d7a8ff',
-            gold: '#D9AE61',
-            bg: '#fffef7',
+            ink:    '#211913',
+            paper:  '#f4ecdd',
+            claret: '#6d2230',
+            gold:   '#c08a2d',
+            sage:   '#5a6b4f',
           },
           fontFamily: {
-            display: ['"Playfair Display"', 'serif'],
+            display: ['Fraunces', 'serif'],
             sans: ['Manrope', 'sans-serif'],
           },
         },
@@ -36,151 +36,233 @@
 
   <style>
     html { scroll-padding-top: 5rem; }
-    .fade-up { opacity: 0; transform: translateY(24px); transition: all .8s ease; }
-    .fade-up.in { opacity: 1; transform: translateY(0); }
-    .hero-overlay { background: linear-gradient(to bottom, rgba(25,25,25,.55), rgba(25,25,25,.35), rgba(25,25,25,.7)); }
-    .hero-title { text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+    body { background-color: #f4ecdd; }
+
+    .grain::before{
+      content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .reveal { opacity:0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity:1; transform: translateY(0); }
+
+    .hero-veil{ background:
+      radial-gradient(120% 90% at 70% 20%, rgba(33,25,19,.15), transparent 55%),
+      linear-gradient(to bottom, rgba(33,25,19,.55), rgba(33,25,19,.30) 40%, rgba(33,25,19,.82)); }
+
+    .leader{ flex:1; border-bottom:1px dotted rgba(33,25,19,.35); margin:0 .75rem; transform:translateY(-.35rem); }
+
+    .marquee{ display:flex; width:max-content; animation:scroll 32s linear infinite; }
+    @keyframes scroll{ to{ transform:translateX(-50%); } }
+    .marquee-wrap:hover .marquee{ animation-play-state:paused; }
+
+    .navlink{ position:relative; }
+    .navlink::after{ content:""; position:absolute; left:0; bottom:-4px; height:1px; width:0; background:currentColor; transition:width .3s ease; }
+    .navlink:hover::after{ width:100%; }
+
+    .drop-cap::first-letter{
+      font-family:'Fraunces',serif; float:left; font-size:4.4rem; line-height:.78;
+      padding:.35rem .6rem 0 0; color:#6d2230; font-weight:500;
+    }
+    .card-img{ transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+    .menu-card:hover .card-img{ transform:scale(1.06); }
   </style>
 </head>
 
-<body class="bg-bg text-body font-sans antialiased">
+<body class="grain text-ink font-sans antialiased selection:bg-claret selection:text-paper">
 
   <!-- NAV -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-bg/95 backdrop-blur border-b border-accent/15 shadow-sm">
-    <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-3 font-display text-2xl tracking-wide text-accent">
-        <img src="img/logo.png" alt="Logo Bar Frezja" class="w-14 h-14 object-contain" />
-        Bar Frezja
+  <header class="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-ink/10">
+    <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <img src="img/logo.png" alt="Logo Bar Frezja" class="w-11 h-11 object-contain" />
+        <span class="font-display text-xl tracking-tight text-ink leading-none">
+          Bar&nbsp;Frezja
+          <span class="block text-[10px] font-sans font-semibold uppercase tracking-[0.35em] text-claret/70 mt-0.5">Leszno · est.</span>
+        </span>
       </a>
 
-      <ul class="hidden md:flex items-center gap-8 text-sm font-semibold">
-        <li><a href="#menu" class="text-body hover:text-accent transition-colors">Menu</a></li>
-        <li><a href="#imprezy" class="text-body hover:text-accent transition-colors">Imprezy okolicznościowe</a></li>
-        <li><a href="#catering" class="text-body hover:text-accent transition-colors">Catering</a></li>
-        <li><a href="#onas" class="text-body hover:text-accent transition-colors">O nas</a></li>
-        <li><a href="#kontakt" class="text-body hover:text-accent transition-colors">Kontakt</a></li>
+      <ul class="hidden md:flex items-center gap-9 text-[13px] font-semibold uppercase tracking-wider text-ink/80">
+        <li><a href="#menu" class="navlink hover:text-claret transition-colors">Menu</a></li>
+        <li><a href="#imprezy" class="navlink hover:text-claret transition-colors">Imprezy</a></li>
+        <li><a href="#catering" class="navlink hover:text-claret transition-colors">Catering</a></li>
+        <li><a href="#onas" class="navlink hover:text-claret transition-colors">O nas</a></li>
       </ul>
 
-      <button id="burger" class="md:hidden text-accent" aria-label="Otwórz menu">
+      <a href="#kontakt" class="hidden md:inline-flex items-center gap-2 bg-claret text-paper pl-5 pr-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-ink transition-colors">
+        Rezerwacja
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button id="burger" class="md:hidden text-ink" aria-label="Otwórz menu">
         <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h18"/></svg>
       </button>
     </nav>
 
     <!-- Mobile menu -->
-    <ul id="mobileMenu" class="hidden md:hidden flex-col px-6 pb-6 gap-4 text-sm font-semibold border-t border-accent/10 bg-bg">
-      <li><a href="#menu" class="block py-2 text-body hover:text-accent">Menu</a></li>
-      <li><a href="#imprezy" class="block py-2 text-body hover:text-accent">Imprezy okolicznościowe</a></li>
-      <li><a href="#catering" class="block py-2 text-body hover:text-accent">Catering</a></li>
-      <li><a href="#onas" class="block py-2 text-body hover:text-accent">O nas</a></li>
-      <li><a href="#kontakt" class="block py-2 text-body hover:text-accent">Kontakt</a></li>
+    <ul id="mobileMenu" class="hidden md:hidden flex-col px-6 pb-6 gap-1 text-sm font-semibold uppercase tracking-wider border-t border-ink/10 bg-paper">
+      <li><a href="#menu" class="block py-3 border-b border-ink/5 hover:text-claret">Menu</a></li>
+      <li><a href="#imprezy" class="block py-3 border-b border-ink/5 hover:text-claret">Imprezy okolicznościowe</a></li>
+      <li><a href="#catering" class="block py-3 border-b border-ink/5 hover:text-claret">Catering</a></li>
+      <li><a href="#onas" class="block py-3 border-b border-ink/5 hover:text-claret">O nas</a></li>
+      <li><a href="#kontakt" class="block py-3 hover:text-claret">Kontakt</a></li>
     </ul>
   </header>
 
   <!-- HERO -->
-  <section id="hero" class="relative min-h-screen flex items-center justify-center text-center">
-    <img src="img/741092678_1779331393436165_6312445292886334418_n.jpeg" alt="Tradycyjne polskie danie" class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 hero-overlay"></div>
+  <section id="hero" class="relative min-h-screen flex items-end overflow-hidden">
+    <img src="img/hero.jpg" alt="Tradycyjne polskie danie" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 hero-veil"></div>
 
-    <div class="relative z-10 px-6 max-w-3xl">
-      <p class="text-title/90 uppercase tracking-[0.35em] text-xs md:text-sm mb-6">Leszno</p>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20">
+      <div class="max-w-3xl">
+        <p class="flex items-center gap-3 text-paper/80 uppercase tracking-[0.3em] text-[11px] mb-6">
+          <span class="w-8 h-px bg-gold"></span> Kuchnia domowa · Leszno
+        </p>
+        <h1 class="font-display text-paper text-[15vw] leading-[0.82] sm:text-8xl md:text-[8.5rem] tracking-tight text-balance">
+          Bar <span class="italic text-gold">Frezja</span>
+        </h1>
+        <p class="font-display italic text-paper/90 text-lg md:text-2xl mt-8 max-w-xl text-balance">
+          „Człowiek nie żyje, aby jeść, ale je, aby żyć.”
+        </p>
 
-
-      <h1 class="hero-title font-display text-6xl md:text-8xl leading-tight text-gold text-balance mb-6">Bar Frezja</h1>
-      <p class="font-display italic text-lg md:text-2xl text-bg/95 text-balance mb-10">„Człowiek nie żyje, aby jeść, ale je, aby żyć”</p>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#menu" class="inline-block bg-accent text-bg px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-accent/85 transition-colors">Zobacz menu</a>
-        <a href="#kontakt" class="inline-block bg-accent text-bg px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-accent/85 transition-colors">Skontaktuj się</a>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-10">
+          <a href="#menu" class="inline-flex items-center gap-2 bg-paper text-ink px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-gold transition-colors">
+            Zobacz menu
+          </a>
+          <a href="#kontakt" class="inline-flex items-center gap-2 text-paper border border-paper/40 px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-paper/10 transition-colors">
+            Zamów catering
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- MARQUEE -->
+  <div class="marquee-wrap bg-claret text-paper py-4 overflow-hidden border-y border-ink/10">
+    <div class="marquee font-display italic text-xl md:text-2xl">
+      <span class="whitespace-nowrap">
+        Rosół domowy · Barszcz z uszkami · Kotlet schabowy · Pierogi · Bigos · Spaghetti bolognese · Kurczak z warzywami ·&nbsp;
+      </span>
+      <span class="whitespace-nowrap" aria-hidden="true">
+        Rosół domowy · Barszcz z uszkami · Kotlet schabowy · Pierogi · Bigos · Spaghetti bolognese · Kurczak z warzywami ·&nbsp;
+      </span>
+    </div>
+  </div>
+
   <!-- INTRO -->
-  <section class="py-24 px-6">
-    <div class="max-w-3xl mx-auto text-center fade-up">
-      <p class="text-accent uppercase tracking-[0.3em] text-xs mb-5">Miejsce z tradycją</p>
-      <h2 class="font-display text-4xl md:text-5xl text-accent text-balance mb-8">Tradycyjne polskie jedzenie w sercu Leszna</h2>
-      <p class="text-body/80 leading-relaxed text-lg">
-        W Barze Frezja stawiamy na smaki, które znamy z domu – aromatyczny rosół, chrupiące kotlety,
-        pyszny barszcz z uszkami i dania przygotowywane każdego dnia od nowa, ze świeżych składników.
-        Zapraszamy na obiad, spotkanie z bliskimi lub po prostu na chwilę przy dobrym, domowym jedzeniu.
-      </p>
+  <section class="py-24 md:py-32 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-16 items-start">
+      <div class="md:col-span-4 reveal">
+        <p class="text-claret uppercase tracking-[0.3em] text-xs mb-4">— Miejsce z tradycją</p>
+        <h2 class="font-display text-4xl md:text-5xl leading-[1.05] text-ink text-balance">
+          Smaki prosto<br class="hidden md:block"> z rodzinnego domu
+        </h2>
+      </div>
+      <div class="md:col-span-8 reveal">
+        <p class="drop-cap text-ink/80 leading-relaxed text-lg md:text-xl">
+          W Barze Frezja gotujemy tak, jak gotowały nasze babcie — z sercem, cierpliwością
+          i ze świeżych składników. Aromatyczny rosół, chrupiące kotlety, barszcz z ręcznie
+          lepionymi uszkami i dania przygotowywane każdego dnia od nowa. Zapraszamy na obiad,
+          spotkanie z bliskimi albo po prostu na chwilę przy dobrym, domowym jedzeniu
+          w sercu Leszna.
+        </p>
+        <div class="grid grid-cols-3 gap-6 mt-12 pt-10 border-t border-ink/15">
+          <div><p class="font-display text-4xl md:text-5xl text-claret">100%</p><p class="text-sm text-ink/60 mt-1">świeże składniki</p></div>
+          <div><p class="font-display text-4xl md:text-5xl text-claret">codziennie</p><p class="text-sm text-ink/60 mt-1">gotowane od nowa</p></div>
+          <div><p class="font-display text-4xl md:text-5xl text-claret">Leszno</p><p class="text-sm text-ink/60 mt-1">i okolice</p></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- MENU -->
-  <section id="menu" class="py-24 px-6 bg-accent/5">
+  <section id="menu" class="py-24 md:py-32 px-5 sm:px-8 bg-ink text-paper">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-16 fade-up">
-        <p class="text-accent uppercase tracking-[0.3em] text-xs mb-4">Nasze specjały</p>
-        <h2 class="font-display text-4xl md:text-5xl text-accent">Menu</h2>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <p class="text-gold uppercase tracking-[0.3em] text-xs mb-4">01 — Nasze specjały</p>
+          <h2 class="font-display text-5xl md:text-7xl leading-none">Menu</h2>
+        </div>
+        <p class="text-paper/60 max-w-sm md:text-right">Wybór dań, które pojawiają się na naszych talerzach najczęściej. Karta zmienia się wraz z sezonem.</p>
       </div>
 
-      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <!-- karta -->
-        <article class="fade-up bg-bg rounded-2xl overflow-hidden shadow-sm border border-accent/10">
-          <img src="img/745412116_4419924678276299_8773748818108978226_n.jpeg" alt="Rosół z makaronem" class="w-full h-56 object-cover" />
-          <div class="p-6">
-            <div class="flex items-baseline justify-between gap-4 mb-2">
-              <h3 class="font-display text-2xl text-accent">Rosół domowy</h3>
-              <span class="text-accent font-semibold whitespace-nowrap">12 zł</span>
+      <!-- Zupy -->
+      <div class="mb-14 reveal">
+        <h3 class="font-display italic text-2xl text-gold mb-6 flex items-center gap-4">Zupy <span class="flex-1 h-px bg-paper/15"></span></h3>
+        <div class="space-y-5">
+          <div class="flex items-end">
+            <div class="max-w-md">
+              <p class="font-display text-xl">Rosół domowy</p>
+              <p class="text-sm text-paper/55">Klarowny rosół z makaronem, marchewką i świeżą natką pietruszki.</p>
             </div>
-            <p class="text-body/70 text-sm leading-relaxed">Klarowny rosół z makaronem, marchewką i świeżą natką pietruszki.</p>
+            <span class="leader"></span>
+            <span class="font-display text-xl text-gold whitespace-nowrap">12 zł</span>
+          </div>
+          <div class="flex items-end">
+            <div class="max-w-md">
+              <p class="font-display text-xl">Barszcz z uszkami</p>
+              <p class="text-sm text-paper/55">Aromatyczny barszcz czerwony z ręcznie lepionymi uszkami.</p>
+            </div>
+            <span class="leader"></span>
+            <span class="font-display text-xl text-gold whitespace-nowrap">14 zł</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karty z daniami głównymi -->
+      <h3 class="font-display italic text-2xl text-gold mb-6 flex items-center gap-4 reveal">Dania główne <span class="flex-1 h-px bg-paper/15"></span></h3>
+      <div class="grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden">
+
+        <article class="menu-card group relative bg-ink overflow-hidden reveal">
+          <div class="overflow-hidden aspect-[4/5]">
+            <img src="img/743186254_1753887815796153_3779091896131246153_n.jpeg" alt="Panierowany kotlet z ziemniakami" class="card-img w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h4 class="font-display text-lg">Kotlet panierowany</h4>
+              <span class="text-gold font-semibold whitespace-nowrap">24 zł</span>
+            </div>
+            <p class="text-sm text-paper/55 mt-1">Chrupiący kotlet, puree ziemniaczane i sezonowa surówka.</p>
           </div>
         </article>
 
-        <article class="fade-up bg-bg rounded-2xl overflow-hidden shadow-sm border border-accent/10">
-          <img src="img/734768221_1015202071445228_7844130103309737909_n.jpeg" alt="Barszcz czerwony z uszkami" class="w-full h-56 object-cover" />
-          <div class="p-6">
-            <div class="flex items-baseline justify-between gap-4 mb-2">
-              <h3 class="font-display text-2xl text-accent">Barszcz z uszkami</h3>
-              <span class="text-accent font-semibold whitespace-nowrap">14 zł</span>
+        <article class="menu-card group relative bg-ink overflow-hidden reveal">
+          <div class="overflow-hidden aspect-[4/5]">
+            <img src="img/741092678_1779331393436165_6312445292886334418_n.jpeg" alt="Kotlet w sosie pieczarkowym z ryżem" class="card-img w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h4 class="font-display text-lg">Kotlet w sosie</h4>
+              <span class="text-gold font-semibold whitespace-nowrap">26 zł</span>
             </div>
-            <p class="text-body/70 text-sm leading-relaxed">Aromatyczny barszcz czerwony podawany z delikatnymi, ręcznie lepionymi uszkami.</p>
+            <p class="text-sm text-paper/55 mt-1">Soczysty kotlet w kremowym sosie pieczarkowym z ryżem.</p>
           </div>
         </article>
 
-        <article class="fade-up bg-bg rounded-2xl overflow-hidden shadow-sm border border-accent/10">
-          <img src="img/743186254_1753887815796153_3779091896131246153_n.jpeg" alt="Panierowany kotlet z ziemniakami" class="w-full h-56 object-cover" />
-          <div class="p-6">
-            <div class="flex items-baseline justify-between gap-4 mb-2">
-              <h3 class="font-display text-2xl text-accent">Kotlet panierowany</h3>
-              <span class="text-accent font-semibold whitespace-nowrap">24 zł</span>
+        <article class="menu-card group relative bg-ink overflow-hidden reveal">
+          <div class="overflow-hidden aspect-[4/5]">
+            <img src="img/730584531_1933014040690163_4997812418658500145_n.jpeg" alt="Spaghetti bolognese" class="card-img w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h4 class="font-display text-lg">Spaghetti Bolognese</h4>
+              <span class="text-gold font-semibold whitespace-nowrap">22 zł</span>
             </div>
-            <p class="text-body/70 text-sm leading-relaxed">Chrupiący kotlet z puree ziemniaczanym i świeżą surówką sezonową.</p>
+            <p class="text-sm text-paper/55 mt-1">Makaron z domowym sosem mięsnym, posypany serem.</p>
           </div>
         </article>
 
-        <article class="fade-up bg-bg rounded-2xl overflow-hidden shadow-sm border border-accent/10">
-          <img src="img/741092678_1779331393436165_6312445292886334418_n.jpeg" alt="Kotlet w sosie pieczarkowym z ryżem" class="w-full h-56 object-cover" />
-          <div class="p-6">
-            <div class="flex items-baseline justify-between gap-4 mb-2">
-              <h3 class="font-display text-2xl text-accent">Kotlet w sosie</h3>
-              <span class="text-accent font-semibold whitespace-nowrap">26 zł</span>
-            </div>
-            <p class="text-body/70 text-sm leading-relaxed">Soczysty kotlet w kremowym sosie pieczarkowym, podawany z ryżem.</p>
+        <article class="menu-card group relative bg-ink overflow-hidden reveal">
+          <div class="overflow-hidden aspect-[4/5]">
+            <img src="img/707232922_1649665787159780_6511423383834637336_n.jpg" alt="Kurczak z warzywami na żółtym ryżu" class="card-img w-full h-full object-cover" />
           </div>
-        </article>
-
-        <article class="fade-up bg-bg rounded-2xl overflow-hidden shadow-sm border border-accent/10">
-          <img src="img/730584531_1933014040690163_4997812418658500145_n.jpeg" alt="Spaghetti bolognese" class="w-full h-56 object-cover" />
-          <div class="p-6">
-            <div class="flex items-baseline justify-between gap-4 mb-2">
-              <h3 class="font-display text-2xl text-accent">Spaghetti Bolognese</h3>
-              <span class="text-accent font-semibold whitespace-nowrap">22 zł</span>
+          <div class="p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h4 class="font-display text-lg">Kurczak z warzywami</h4>
+              <span class="text-gold font-semibold whitespace-nowrap">25 zł</span>
             </div>
-            <p class="text-body/70 text-sm leading-relaxed">Makaron z domowym sosem mięsnym, posypany serem.</p>
-          </div>
-        </article>
-
-        <article class="fade-up bg-bg rounded-2xl overflow-hidden shadow-sm border border-accent/10">
-          <img src="img/707232922_1649665787159780_6511423383834637336_n.jpg" alt="Kurczak z warzywami na żółtym ryżu" class="w-full h-56 object-cover" />
-          <div class="p-6">
-            <div class="flex items-baseline justify-between gap-4 mb-2">
-              <h3 class="font-display text-2xl text-accent">Kurczak z warzywami</h3>
-              <span class="text-accent font-semibold whitespace-nowrap">25 zł</span>
-            </div>
-            <p class="text-body/70 text-sm leading-relaxed">Kawałki kurczaka z kolorowymi warzywami na aromatycznym żółtym ryżu.</p>
+            <p class="text-sm text-paper/55 mt-1">Kawałki kurczaka z warzywami na aromatycznym żółtym ryżu.</p>
           </div>
         </article>
       </div>
@@ -188,114 +270,116 @@
   </section>
 
   <!-- IMPREZY OKOLICZNOŚCIOWE -->
-  <section id="imprezy" class="py-24 px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-      <div class="fade-up order-2 md:order-1">
-        <p class="text-accent uppercase tracking-[0.3em] text-xs mb-4">Wyjątkowe chwile</p>
-        <h2 class="font-display text-4xl md:text-5xl text-accent mb-6 text-balance">Imprezy okolicznościowe</h2>
-        <p class="text-body/80 leading-relaxed mb-6">
-          Organizujemy przyjęcia rodzinne, chrzciny, komunie, urodziny, stypy oraz spotkania firmowe.
-          Zadbamy o każdy szczegół – od menu dopasowanego do Twoich potrzeb, po miłą atmosferę
-          i profesjonalną obsługę.
+  <section id="imprezy" class="py-24 md:py-32 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div class="reveal order-2 md:order-1">
+        <p class="text-claret uppercase tracking-[0.3em] text-xs mb-4">02 — Wyjątkowe chwile</p>
+        <h2 class="font-display text-4xl md:text-6xl text-ink mb-6 leading-[1.02] text-balance">Imprezy<br>okolicznościowe</h2>
+        <p class="text-ink/75 leading-relaxed text-lg mb-8">
+          Chrzciny, komunie, urodziny, stypy oraz spotkania firmowe — zadbamy o każdy szczegół,
+          od menu dopasowanego do okazji po miłą atmosferę i profesjonalną obsługę.
         </p>
-        <ul class="space-y-3 text-body/80">
-          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent"></span> Menu dostosowane do okazji i budżetu</li>
-          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent"></span> Domowe dania z tradycyjnych receptur</li>
-          <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent"></span> Przyjazna, kameralna atmosfera</li>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-4 border-b border-ink/10 pb-4"><span class="font-display text-claret text-xl leading-none">→</span> Menu dostosowane do okazji i budżetu</li>
+          <li class="flex items-start gap-4 border-b border-ink/10 pb-4"><span class="font-display text-claret text-xl leading-none">→</span> Domowe dania z tradycyjnych receptur</li>
+          <li class="flex items-start gap-4"><span class="font-display text-claret text-xl leading-none">→</span> Przyjazna, kameralna atmosfera</li>
         </ul>
       </div>
-      <div class="fade-up order-1 md:order-2">
-        <img src="img/724939012_1455478219685627_5843799884671354892_n.jpeg" alt="Danie na imprezę okolicznościową" class="w-full h-80 object-cover rounded-2xl shadow-md" />
+      <div class="reveal order-1 md:order-2 relative">
+        <img src="img/724939012_1455478219685627_5843799884671354892_n.jpeg" alt="Danie na imprezę okolicznościową" class="w-full h-[26rem] object-cover rounded-2xl" />
+        <span class="absolute -bottom-5 -left-3 md:-left-6 bg-gold text-ink font-display italic text-lg px-6 py-3 rounded-full shadow-lg">Na Twoją okazję</span>
       </div>
     </div>
   </section>
 
   <!-- CATERING -->
-  <section id="catering" class="py-24 px-6 bg-accent/5">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-      <div class="fade-up">
-        <img src="img/707232922_1649665787159780_6511423383834637336_n.jpg" alt="Catering – dania na wynos" class="w-full h-80 object-cover rounded-2xl shadow-md" />
+  <section id="catering" class="py-24 md:py-32 px-5 sm:px-8 bg-sage/10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div class="reveal relative">
+        <img src="img/707232922_1649665787159780_6511423383834637336_n.jpg" alt="Catering – dania na wynos" class="w-full h-[26rem] object-cover rounded-2xl" />
       </div>
-      <div class="fade-up">
-        <p class="text-accent uppercase tracking-[0.3em] text-xs mb-4">Smak dowieziony do Ciebie</p>
-        <h2 class="font-display text-4xl md:text-5xl text-accent mb-6 text-balance">Catering</h2>
-        <p class="text-body/80 leading-relaxed mb-6">
-          Przygotujemy pyszne dania na Twoje spotkanie – w biurze, w domu czy na uroczystości.
+      <div class="reveal">
+        <p class="text-claret uppercase tracking-[0.3em] text-xs mb-4">03 — Smak dowieziony do Ciebie</p>
+        <h2 class="font-display text-4xl md:text-6xl text-ink mb-6 leading-[1.02] text-balance">Catering</h2>
+        <p class="text-ink/75 leading-relaxed text-lg mb-8">
+          Przygotujemy pyszne dania na Twoje spotkanie — w biurze, w domu czy na uroczystości.
           Świeże, domowe potrawy dostarczymy prosto pod wskazany adres na terenie Leszna i okolic.
         </p>
-        <a href="#kontakt" class="inline-block bg-accent text-bg px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-accent/85 transition-colors">Zapytaj o ofertę</a>
+        <a href="#kontakt" class="inline-flex items-center gap-2 bg-claret text-paper px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-ink transition-colors">
+          Zapytaj o ofertę
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- O NAS -->
-  <section id="onas" class="py-24 px-6">
-    <div class="max-w-3xl mx-auto text-center fade-up">
-      <p class="text-accent uppercase tracking-[0.3em] text-xs mb-5">Poznaj nas</p>
-      <h2 class="font-display text-4xl md:text-5xl text-accent mb-8">O nas</h2>
-      <p class="text-body/80 leading-relaxed text-lg mb-6">
+  <section id="onas" class="py-24 md:py-36 px-5 sm:px-8">
+    <div class="max-w-3xl mx-auto text-center reveal">
+      <p class="text-claret uppercase tracking-[0.3em] text-xs mb-6">04 — Poznaj nas</p>
+      <blockquote class="font-display text-3xl md:text-5xl text-ink leading-[1.15] text-balance">
+        „Gotujemy z sercem, cierpliwością i ze świeżych produktów —
+        <span class="italic text-claret">tak, jak w domu.</span>”
+      </blockquote>
+      <p class="text-ink/70 leading-relaxed text-lg mt-10 max-w-2xl mx-auto">
         Bar Frezja to miejsce, w którym tradycyjna polska kuchnia spotyka się z domową atmosferą.
-        Gotujemy tak, jak gotowały nasze babcie – z sercem, cierpliwością i ze świeżych produktów.
         Każdego dnia witamy naszych gości ciepłym posiłkiem i uśmiechem.
       </p>
-      <p class="font-display italic text-2xl text-accent text-balance">„Człowiek nie żyje, aby jeść, ale je, aby żyć”</p>
     </div>
   </section>
 
   <!-- KONTAKT -->
-  <section id="kontakt" class="py-24 px-6 bg-body text-bg">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
-      <div class="fade-up">
-        <p class="text-title uppercase tracking-[0.3em] text-xs mb-4">Zapraszamy</p>
-        <h2 class="font-display text-4xl md:text-5xl text-title mb-8">Kontakt</h2>
-        <div class="space-y-6 text-bg/85">
-          <div>
-            <h3 class="font-semibold text-bg mb-1">Adres</h3>
-            <p>Leszno</p>
+  <section id="kontakt" class="py-24 md:py-32 px-5 sm:px-8 bg-ink text-paper">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20">
+      <div class="reveal">
+        <p class="text-gold uppercase tracking-[0.3em] text-xs mb-4">05 — Zapraszamy</p>
+        <h2 class="font-display text-5xl md:text-7xl leading-none mb-10">Kontakt</h2>
+        <div class="space-y-8">
+          <div class="border-b border-paper/15 pb-5">
+            <h3 class="text-xs uppercase tracking-[0.25em] text-gold mb-1">Adres</h3>
+            <p class="text-xl font-display">Leszno</p>
+          </div>
+          <div class="border-b border-paper/15 pb-5">
+            <h3 class="text-xs uppercase tracking-[0.25em] text-gold mb-1">Strona</h3>
+            <a href="https://frezja.leszno.eu/" class="text-xl font-display hover:text-gold transition-colors">frezja.leszno.eu</a>
           </div>
           <div>
-            <h3 class="font-semibold text-bg mb-1">Strona</h3>
-            <a href="https://frezja.leszno.eu/" class="text-title hover:underline">frezja.leszno.eu</a>
-          </div>
-          <div>
-            <h3 class="font-semibold text-bg mb-1">Godziny otwarcia</h3>
-            <p>Poniedziałek – Piątek: 11:00 – 18:00</p>
-            <p>Sobota – Niedziela: 12:00 – 17:00</p>
+            <h3 class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Godziny otwarcia</h3>
+            <p class="flex justify-between max-w-xs text-paper/85"><span>Poniedziałek – Piątek</span><span>11:00 – 18:00</span></p>
+            <p class="flex justify-between max-w-xs text-paper/85 mt-1"><span>Sobota – Niedziela</span><span>12:00 – 17:00</span></p>
           </div>
         </div>
       </div>
 
-      <div class="fade-up">
-        <form class="space-y-4" onsubmit="event.preventDefault(); this.reset();">
+      <div class="reveal">
+        <form class="space-y-5" onsubmit="event.preventDefault(); this.reset(); this.querySelector('button').textContent='Dziękujemy! Odezwiemy się.';">
           <div>
-            <label for="name" class="block text-sm mb-1 text-bg/80">Imię i nazwisko</label>
-            <input id="name" type="text" required class="w-full rounded-lg bg-bg/10 border border-bg/20 px-4 py-3 text-bg placeholder-bg/40 focus:outline-none focus:border-title" placeholder="Twoje imię" />
+            <label for="name" class="block text-xs uppercase tracking-[0.2em] mb-2 text-paper/70">Imię i nazwisko</label>
+            <input id="name" type="text" required class="w-full rounded-lg bg-paper/5 border border-paper/20 px-4 py-3.5 text-paper placeholder-paper/40 focus:outline-none focus:border-gold transition-colors" placeholder="Twoje imię" />
           </div>
           <div>
-            <label for="email" class="block text-sm mb-1 text-bg/80">E-mail</label>
-            <input id="email" type="email" required class="w-full rounded-lg bg-bg/10 border border-bg/20 px-4 py-3 text-bg placeholder-bg/40 focus:outline-none focus:border-title" placeholder="twoj@email.pl" />
+            <label for="email" class="block text-xs uppercase tracking-[0.2em] mb-2 text-paper/70">E-mail</label>
+            <input id="email" type="email" required class="w-full rounded-lg bg-paper/5 border border-paper/20 px-4 py-3.5 text-paper placeholder-paper/40 focus:outline-none focus:border-gold transition-colors" placeholder="twoj@email.pl" />
           </div>
           <div>
-            <label for="msg" class="block text-sm mb-1 text-bg/80">Wiadomość</label>
-            <textarea id="msg" rows="4" required class="w-full rounded-lg bg-bg/10 border border-bg/20 px-4 py-3 text-bg placeholder-bg/40 focus:outline-none focus:border-title" placeholder="W czym możemy pomóc?"></textarea>
+            <label for="msg" class="block text-xs uppercase tracking-[0.2em] mb-2 text-paper/70">Wiadomość</label>
+            <textarea id="msg" rows="4" required class="w-full rounded-lg bg-paper/5 border border-paper/20 px-4 py-3.5 text-paper placeholder-paper/40 focus:outline-none focus:border-gold transition-colors" placeholder="W czym możemy pomóc?"></textarea>
           </div>
-          <button type="submit" class="w-full bg-accent text-bg px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-accent/85 transition-colors">Wyślij wiadomość</button>
+          <button type="submit" class="w-full bg-gold text-ink px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider hover:bg-paper transition-colors">Wyślij wiadomość</button>
         </form>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-body text-bg/60 border-t border-bg/10 py-8 px-6 text-center text-sm">
-    <p class="font-display text-title text-xl mb-2">Bar Frezja</p>
-    <p>&copy; <span id="year"></span> Bar Frezja Leszno. Wszelkie prawa zastrzeżone.</p>
+  <footer class="bg-ink text-paper/60 border-t border-paper/10 py-10 px-6 text-center">
+    <p class="font-display italic text-2xl text-paper mb-3">Bar Frezja</p>
+    <p class="text-sm">&copy; <span id="year"></span> Bar Frezja Leszno · Tradycyjna polska kuchnia. Wszelkie prawa zastrzeżone.</p>
   </footer>
 
   <script>
-    // rok w stopce
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // mobilne menu
     const burger = document.getElementById('burger');
     const mobileMenu = document.getElementById('mobileMenu');
     burger.addEventListener('click', () => {
@@ -307,11 +391,10 @@
       mobileMenu.classList.remove('flex');
     }));
 
-    // animacje fade-up
     const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </body>
 </html>
